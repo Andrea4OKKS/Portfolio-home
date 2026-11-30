@@ -153,7 +153,7 @@ form.addEventListener("submit", async e => {
     1: { nome: "Buenos Aires", foto: ["buenosaires1.jpg", "buenosaires2.jpg", "buenosaires3.jpg", "buenosaires4.jpg", "buenosaires5.jpg", "buenosaires6.jpg"] },
     2: { nome: "Península Valdés", foto: ["valdes1.jpg", "valdes2.jpg", "valdes3.jpg", "valdes4.jpg"] },
     3: { nome: "Ushuaia", foto: ["ushuaia1.jpg", "ushuaia2.jpg", "ushuaia3.jpg", "ushuaia4.avif"] },
-    4: { nome: "El Calafate e El Chaltén", foto: [] },
+    4: { nome: "El Calafate e El Chaltén", foto: ["calafate1.jpg", "calafate2.jpg", "calafate3.jpg", "calafate4.jpg", "calafate5.jpg", "calafate6.jpg"] },
     5: { nome: "Aruba", foto: ["aruba1.jpg", "aruba2.jpg", "aruba3.jpg", "aruba4.jpg"] },
   };
   const pop = document.getElementById("tappaPop");
