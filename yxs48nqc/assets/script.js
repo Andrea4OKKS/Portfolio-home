@@ -152,7 +152,7 @@ form.addEventListener("submit", async e => {
   const TAPPE = {
     1: { nome: "Buenos Aires", foto: ["buenosaires1.jpg", "buenosaires2.jpg", "buenosaires3.jpg", "buenosaires4.jpg", "buenosaires5.jpg", "buenosaires6.jpg"] },
     2: { nome: "Península Valdés", foto: ["valdes1.jpg", "valdes2.jpg", "valdes3.jpg", "valdes4.jpg"] },
-    3: { nome: "Ushuaia", foto: [] },
+    3: { nome: "Ushuaia", foto: ["ushuaia1.jpg", "ushuaia2.jpg", "ushuaia3.jpg"] },
     4: { nome: "El Calafate e El Chaltén", foto: [] },
     5: { nome: "Iguazú", foto: [] },
   };
