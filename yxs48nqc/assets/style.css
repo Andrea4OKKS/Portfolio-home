@@ -389,7 +389,7 @@ a { color: var(--dusty); }
   text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.3); animation: popIn .3s ease;
 }
 .tappa-pop__media { position: relative; }
-.tappa-pop__img { display: block; width: 100%; max-height: 62vh; object-fit: cover; border-radius: calc(var(--radius) - 6px); background: var(--ice); }
+.tappa-pop__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: calc(var(--radius) - 6px); background: var(--ice); }
 .tappa-pop__img[hidden] { display: none; }
 .tappa-pop__nav {
   position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px;

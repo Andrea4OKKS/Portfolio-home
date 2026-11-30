@@ -150,7 +150,7 @@ form.addEventListener("submit", async e => {
 (() => {
   // Foto di ogni tappa: file in assets/tappe/ (aggiungerne quante si vuole)
   const TAPPE = {
-    1: { nome: "Buenos Aires", foto: [] },
+    1: { nome: "Buenos Aires", foto: ["buenosaires1.jpg", "buenosaires2.jpg", "buenosaires3.jpg", "buenosaires4.jpg", "buenosaires5.jpg", "buenosaires6.jpg"] },
     2: { nome: "Península Valdés", foto: [] },
     3: { nome: "Ushuaia", foto: [] },
     4: { nome: "El Calafate e El Chaltén", foto: [] },
