@@ -154,7 +154,7 @@ form.addEventListener("submit", async e => {
     2: { nome: "Península Valdés", foto: ["valdes1.jpg", "valdes2.jpg", "valdes3.jpg", "valdes4.jpg"] },
     3: { nome: "Ushuaia", foto: ["ushuaia1.jpg", "ushuaia2.jpg", "ushuaia3.jpg", "ushuaia4.avif"] },
     4: { nome: "El Calafate e El Chaltén", foto: [] },
-    5: { nome: "Iguazú", foto: [] },
+    5: { nome: "Aruba", foto: ["aruba1.jpg", "aruba2.jpg", "aruba3.jpg", "aruba4.jpg"] },
   };
   const pop = document.getElementById("tappaPop");
   if (!pop) return;
