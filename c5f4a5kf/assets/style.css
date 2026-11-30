@@ -354,7 +354,7 @@ a { color: var(--dusty); }
 
 /* Cartina viaggio di nozze */
 .gift-map {
-  width: min(960px, 96vw); position: relative; left: 50%; transform: translateX(-50%);
+  width: min(760px, 88vw); position: relative; left: 50%; transform: translateX(-50%);
   margin: 2.2rem 0 .5rem;
 }
 .gift-map a { display: block; }
