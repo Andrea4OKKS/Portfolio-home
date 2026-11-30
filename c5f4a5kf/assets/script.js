@@ -213,3 +213,63 @@ form.addEventListener("submit", async e => {
     btn.textContent = "Invia conferma";
   }
 });
+
+/* ===== Cartina: pop-up delle tappe ===== */
+(() => {
+  // Foto di ogni tappa: file in assets/tappe/ (aggiungerne quante si vuole)
+  const TAPPE = {
+    1: { nome: "Buenos Aires", foto: [] },
+    2: { nome: "Península Valdés", foto: [] },
+    3: { nome: "Ushuaia", foto: [] },
+    4: { nome: "El Calafate e El Chaltén", foto: [] },
+    5: { nome: "Iguazú", foto: [] },
+  };
+  const pop = document.getElementById("tappaPop");
+  if (!pop) return;
+  const img = pop.querySelector(".tappa-pop__img");
+  const prev = pop.querySelector(".tappa-pop__nav--prev");
+  const next = pop.querySelector(".tappa-pop__nav--next");
+  const dots = pop.querySelector(".tappa-pop__dots");
+  let tappa = null, i = 0, lastBtn = null;
+
+  const show = () => {
+    const foto = tappa.foto;
+    img.hidden = !foto.length;
+    if (foto.length) { img.src = "assets/tappe/" + foto[i]; img.alt = tappa.nome; }
+    prev.hidden = next.hidden = foto.length < 2;
+    dots.innerHTML = foto.length > 1 ? foto.map((_, k) => k === i ? "<b>●</b>" : "●").join(" ") : "";
+  };
+  const open = (n, btn) => {
+    tappa = TAPPE[n]; i = 0; lastBtn = btn;
+    pop.querySelector(".tappa-pop__num").textContent = "Tappa " + n;
+    pop.querySelector(".tappa-pop__title").textContent = tappa.nome;
+    show();
+    pop.hidden = false; document.body.classList.add("no-scroll");
+    pop.querySelector(".tappa-pop__close").focus();
+  };
+  const close = () => {
+    pop.hidden = true; document.body.classList.remove("no-scroll");
+    if (lastBtn) lastBtn.focus();
+  };
+  const step = (d) => { const n = tappa.foto.length; if (n > 1) { i = (i + d + n) % n; show(); } };
+
+  document.querySelectorAll(".map-pin").forEach((b) =>
+    b.addEventListener("click", () => open(b.dataset.tappa, b)));
+  pop.querySelector(".tappa-pop__close").addEventListener("click", close);
+  pop.addEventListener("click", (e) => { if (e.target === pop) close(); });
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  document.addEventListener("keydown", (e) => {
+    if (pop.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+  let x0 = null;
+  img.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+  });
+})();

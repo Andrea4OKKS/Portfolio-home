@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=17">
+  <link rel="stylesheet" href="assets/style.css?v=19">
 </head>
 <body>
 
@@ -137,6 +137,17 @@
         La vostra presenza è il dono più grande. Se desiderate farci un regalo,
         ci aiuterete a realizzare il nostro viaggio di nozze in Patagonia.
       </p>
+      <figure class="gift-map">
+        <div class="gift-map__wrap">
+          <img src="assets/cartina.jpg" alt="Cartina del viaggio di nozze in Argentina e Patagonia, con le tappe numerate da 1 a 5" width="1400" height="2191" loading="lazy">
+          <button class="map-pin" type="button" data-tappa="1" style="left:64.8%;top:32.6%" aria-label="Tappa 1: Buenos Aires"></button>
+          <button class="map-pin" type="button" data-tappa="2" style="left:47.9%;top:53%" aria-label="Tappa 2: Península Valdés"></button>
+          <button class="map-pin" type="button" data-tappa="3" style="left:34.2%;top:90.8%" aria-label="Tappa 3: Ushuaia"></button>
+          <button class="map-pin" type="button" data-tappa="4" style="left:19.6%;top:76.5%" aria-label="Tappa 4: El Calafate e El Chaltén"></button>
+          <button class="map-pin" type="button" data-tappa="5" style="left:76.5%;top:1.3%" aria-label="Tappa 5: Iguazú"></button>
+        </div>
+        <figcaption class="gift-map__hint">Tocca i numeri per scoprire le tappe del viaggio</figcaption>
+      </figure>
       <div class="gift">
         <p class="gift__label">IBAN</p>
         <p class="gift__iban" id="iban">IT00 X000 0000 0000 0000 0000 000</p>
@@ -223,6 +234,20 @@
     </defs>
   </svg>
 
-  <script src="assets/script.js?v=12"></script>
+  <div class="tappa-pop" id="tappaPop" hidden>
+    <div class="tappa-pop__box" role="dialog" aria-modal="true" aria-labelledby="tappaTitle">
+      <button class="tappa-pop__close" type="button" aria-label="Chiudi">&times;</button>
+      <div class="tappa-pop__media">
+        <img class="tappa-pop__img" alt="">
+        <button class="tappa-pop__nav tappa-pop__nav--prev" type="button" aria-label="Foto precedente">&#8249;</button>
+        <button class="tappa-pop__nav tappa-pop__nav--next" type="button" aria-label="Foto successiva">&#8250;</button>
+      </div>
+      <p class="tappa-pop__num"></p>
+      <h3 class="tappa-pop__title" id="tappaTitle"></h3>
+      <p class="tappa-pop__dots"></p>
+    </div>
+  </div>
+
+  <script src="assets/script.js?v=13"></script>
 </body>
 </html>
