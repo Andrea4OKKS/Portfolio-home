@@ -285,6 +285,11 @@ a { color: var(--dusty); }
 .rsvp .btn[disabled] { opacity: .6; cursor: wait; transform: none; }
 .rsvp__msg.error { display: flex; flex-direction: column; gap: .35rem; color: #8f2f28; background: #fdecea; border: 1.5px solid #d9918a; border-radius: 14px; padding: 1rem 1.1rem; font-family: inherit; font-size: 1rem; line-height: 1.45; }
 .rsvp__msg.error strong { font-family: var(--serif); font-size: 1.25rem; }
+.rsvp__msg.loading { display: flex; align-items: center; justify-content: center; gap: .75rem; color: var(--ink-soft); background: #eef4fa; border: 1.5px solid #c3d3e3; border-radius: 14px; padding: .9rem 1.1rem; font-family: inherit; font-size: 1rem; }
+.spinner { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 3px solid rgba(88,122,158,.25); border-top-color: #587a9e; animation: rsvp-spin .8s linear infinite; }
+@keyframes rsvp-spin { to { transform: rotate(360deg); } }
+.rsvp__msg[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
 .rsvp .btn { width: 100%; justify-content: center; margin-top: .4rem; }
 .rsvp__msg { text-align: center; margin-top: 1rem; font-family: var(--serif); font-size: 1.2rem; color: var(--sage-dark); min-height: 1.5em; }
 /* Scelta Sì / No */

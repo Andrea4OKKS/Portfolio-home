@@ -171,6 +171,7 @@ async function inviaRiga(dati) {
 
 // Riquadro d'errore ben visibile: l'ospite deve capire che la conferma NON è arrivata
 function mostraErrore(msg, salvati, mancanti) {
+  msg.classList.remove("loading");
   msg.classList.add("error");
   msg.setAttribute("role", "alert");
   msg.textContent = "";
@@ -183,6 +184,20 @@ function mostraErrore(msg, salvati, mancanti) {
   righeTesto.push("Se il problema continua, scrivi a Noemi (338 429 1320) o a Luca (366 191 1002).");
   msg.append(titolo, ...righeTesto.map(t => Object.assign(document.createElement("span"), { textContent: t })));
   msg.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// Rotellina di caricamento mentre si aspetta la conferma del Foglio Google
+function mostraCaricamento(msg) {
+  msg.classList.remove("error");
+  msg.classList.add("loading");
+  msg.setAttribute("role", "status");
+  msg.textContent = "";
+  const rotella = document.createElement("span");
+  rotella.className = "spinner";
+  rotella.setAttribute("aria-hidden", "true");
+  const testo = document.createElement("span");
+  testo.textContent = "Invio in corso, attendi qualche secondo…";
+  msg.append(rotella, testo);
 }
 
 // Righe già registrate: se l'utente ripreme "Invia" dopo un errore, non le reinvio due volte
@@ -216,6 +231,7 @@ form.addEventListener("submit", async e => {
 
   btn.disabled = true;
   btn.textContent = "Invio in corso…";
+  mostraCaricamento(msg);
   try {
     // Invio una persona alla volta, così le righe restano in ordine.
     // Il ringraziamento compare solo se Google ha confermato TUTTE le righe.
@@ -241,6 +257,8 @@ form.addEventListener("submit", async e => {
       titolo.textContent = "Grazie per avercelo fatto sapere";
       testo.textContent = "Ci dispiace non potervi avere con noi: vi penseremo con affetto in questo giorno speciale. 🤍";
     }
+    msg.classList.remove("loading");
+    msg.textContent = "";
     grazie.append(titolo, testo);
     [...form.children].forEach(el => (el.hidden = true));
     form.append(grazie);
