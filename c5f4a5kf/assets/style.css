@@ -282,7 +282,8 @@ a { color: var(--dusty); }
 }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .rsvp .btn[disabled] { opacity: .6; cursor: wait; transform: none; }
-.rsvp__msg.error { color: var(--dusty); }
+.rsvp__msg.error { display: flex; flex-direction: column; gap: .35rem; color: #8f2f28; background: #fdecea; border: 1.5px solid #d9918a; border-radius: 14px; padding: 1rem 1.1rem; font-family: inherit; font-size: 1rem; line-height: 1.45; }
+.rsvp__msg.error strong { font-family: var(--serif); font-size: 1.25rem; }
 .rsvp .btn { width: 100%; justify-content: center; margin-top: .4rem; }
 .rsvp__msg { text-align: center; margin-top: 1rem; font-family: var(--serif); font-size: 1.2rem; color: var(--sage-dark); min-height: 1.5em; }
 /* Scelta Sì / No */

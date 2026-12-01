@@ -89,11 +89,45 @@ form.querySelectorAll("input[name=presenza]").forEach(r => r.addEventListener("c
   noteLabel.textContent = presenzaSi() ? "Intolleranze, allergie o un messaggio per noi" : "Note:";
 }));
 
+// Invia la conferma al foglio e aspetta che Google confermi di averla scritta ({"ok":true}).
+// Riprova da solo fino a 3 volte; se la conferma non arriva lancia un errore.
+async function inviaRiga(dati) {
+  let ultimoErrore;
+  for (let tentativo = 1; tentativo <= 3; tentativo++) {
+    try {
+      const r = await fetch(RSVP_URL, { method: "POST", body: dati });
+      const risposta = await r.json();
+      if (risposta && risposta.ok === true) return;
+      ultimoErrore = new Error("Risposta non valida dal foglio");
+    } catch (err) {
+      ultimoErrore = err;
+    }
+    if (tentativo < 3) await new Promise(ok => setTimeout(ok, 1500 * tentativo));
+  }
+  throw ultimoErrore;
+}
+
+// Riquadro d'errore ben visibile: l'ospite deve capire che la conferma NON è arrivata
+function mostraErrore(msg) {
+  msg.classList.add("error");
+  msg.setAttribute("role", "alert");
+  msg.textContent = "";
+  const titolo = document.createElement("strong");
+  titolo.textContent = "⚠️ Attenzione: la conferma non è stata registrata";
+  const righeTesto = [
+    "Controlla la connessione e premi di nuovo «Invia conferma».",
+    "Se il problema continua, scrivi a Noemi (338 429 1320) o a Luca (366 191 1002).",
+  ];
+  msg.append(titolo, ...righeTesto.map(t => Object.assign(document.createElement("span"), { textContent: t })));
+  msg.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const msg = document.getElementById("rsvpMsg");
   const btn = form.querySelector("button[type=submit]");
   msg.classList.remove("error");
+  msg.textContent = "";
 
   if (!RSVP_URL) {
     msg.classList.add("error");
@@ -114,8 +148,8 @@ form.addEventListener("submit", async e => {
   btn.disabled = true;
   btn.textContent = "Invio in corso…";
   try {
-    // no-cors: Google Apps Script non restituisce intestazioni CORS leggibili
-    await fetch(RSVP_URL, { method: "POST", mode: "no-cors", body: dati });
+    // Il ringraziamento compare solo se Google ha confermato di aver scritto la riga
+    await inviaRiga(dati);
 
     // Al posto del modulo compare un grande messaggio di ringraziamento
     const grazie = document.createElement("div");
@@ -137,8 +171,7 @@ form.addEventListener("submit", async e => {
     form.append(grazie);
     form.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch {
-    msg.classList.add("error");
-    msg.textContent = "Ops, invio non riuscito. Controlla la connessione e riprova.";
+    mostraErrore(msg);
   } finally {
     btn.disabled = false;
     btn.textContent = "Invia conferma";
