@@ -174,7 +174,6 @@ form.addEventListener("submit", async e => {
     presenza: si ? "Sì" : "No",
     note: note[i] || "",
     invito: form.invito.value,
-    sito: form.sito.value,
   }));
 
   btn.disabled = true;
